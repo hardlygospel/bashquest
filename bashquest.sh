@@ -1601,12 +1601,12 @@ run_level_8() {
     run_challenge "Use a Variable" \
         "Print the value of the ${YELLOW}HOSTNAME${NC} variable.\n\n  Variables are accessed with \$ prefix." \
         "echo \$HOSTNAME: use \$ to expand/dereference a variable" \
-        'chk "^echo \\\$[A-Z_][A-Z0-9_]*$"' 20
+        'chk "^echo \$[A-Z_][A-Z0-9_]*$"' 20
 
     run_challenge "Command Substitution" \
         "Store the output of ${YELLOW}date${NC} into a variable called ${YELLOW}NOW${NC}.\n\n  Capture command output with \$() syntax." \
         'NOW=$(date): $() captures command output. Old style: `date` (backticks)' \
-        'chk "^[A-Z_]+=\\\$\(.+\)"' 25
+        'chk "^[A-Z_]+=\$\(.+\)"' 25
 
     run_challenge "For Loop" \
         "Write a for loop that iterates over the values ${YELLOW}1 2 3${NC} and echoes each.\n\n  All on one line using semicolons." \
