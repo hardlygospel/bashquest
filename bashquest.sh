@@ -1745,7 +1745,7 @@ run_level_11() {
     run_challenge "Anchor: End of Line" \
         "Find lines in ${YELLOW}etc/passwd${NC} that END with ${YELLOW}/bash${NC}.\n\n  ${CYAN}\$${NC} anchors the match to the end of a line. This ensures '/bash' is the final thing on the line, not just somewhere in the middle." \
         "grep '/bash\$' etc/passwd: \$ means 'end of line'. Combine with ^ for exact full-line matches: grep '^root:' " \
-        'chk "grep.*\\\$.+ .+|grep.*/bash\\\$.+"' 25
+        'chk "grep.*\$.+ .+|grep.*/bash\\\$.+"' 25
 
     run_challenge "Character Class" \
         "Find lines in ${YELLOW}home/scores.txt${NC} that contain at least one digit.\n\n  ${CYAN}[0-9]${NC} matches any single character in that range. ${CYAN}[a-zA-Z]${NC} matches any letter. ${CYAN}[^0-9]${NC} (with ^) matches anything EXCEPT a digit." \
